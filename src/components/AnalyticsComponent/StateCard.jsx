@@ -1,4 +1,4 @@
-import { DollarSign, TrendingDown, TrendingUp, Calendar } from 'lucide-react';
+import { Calendar, DollarSign, TrendingDown, TrendingUp } from 'lucide-react';
 
 const StateCard = ({ avgIncome, avgExpenses, savingsRate, baseIncome }) => {
   return (

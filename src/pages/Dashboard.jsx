@@ -3,15 +3,12 @@ import {
   Car,
   Coffee,
   Heart,
-  HelpCircle,
   Home,
   Lightbulb,
   Moon,
   PiggyBank,
   Plane,
-  Plus,
   ShoppingCart,
-  Target,
   TrendingDown,
   TrendingUp,
   User,
@@ -42,7 +39,7 @@ const categoryColors = {
   Income: '#10B981'
 }
 
-export default function Dashboard() {
+export default function Dashboard({ onNavigate }) {
   const { toggleTheme } = useTheme()
   const [transactions, setTransactions] = useState([])
   const [baseIncome, setBaseIncome] = useState(0)
@@ -365,7 +362,17 @@ export default function Dashboard() {
 
         {/* Spending Trend */}
         <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Spending Trend</h2>
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Spending Trend</h2>
+            {onNavigate && (
+              <button
+                onClick={() => onNavigate('analytics')}
+                className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors"
+              >
+                View Full Analytics →
+              </button>
+            )}
+          </div>
           <div className="relative" style={{ height: chartHeight }}>
             <svg width="100%" height={chartHeight} viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="overflow-visible">
               {/* Y-axis labels */}
@@ -512,9 +519,20 @@ export default function Dashboard() {
 
         {/* AI Insights */}
         <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-          <div className="flex items-center gap-2 mb-6">
-            <TrendingUp className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">AI Insights</h2>
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-white">AI Insights</h2>
+            </div>
+            {onNavigate && (
+              <button
+                onClick={() => onNavigate('analytics')}
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors"
+              >
+                <BarChart3 className="w-4 h-4" />
+                View Analytics
+              </button>
+            )}
           </div>
           <div className="space-y-4">
             {/* Smart Tip */}
@@ -527,21 +545,6 @@ export default function Dashboard() {
                   <p className="font-semibold text-gray-900 dark:text-white mb-1">Smart Tip</p>
                   <p className="text-sm text-gray-700 dark:text-gray-300">
                     You're spending 23% more on food this month. Consider meal prepping to save $150/month.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Goal Update */}
-            <div className="p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
-              <div className="flex items-start gap-3">
-                <div className="p-2 bg-red-100 dark:bg-red-900/40 rounded-lg">
-                  <Target className="w-5 h-5 text-red-600 dark:text-red-400" />
-                </div>
-                <div className="flex-1">
-                  <p className="font-semibold text-gray-900 dark:text-white mb-1">Goal Update</p>
-                  <p className="text-sm text-gray-700 dark:text-gray-300">
-                    You're on track to reach your vacation goal 2 weeks early!
                   </p>
                 </div>
               </div>
@@ -564,16 +567,6 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-
-      {/* Floating Action Button */}
-      <button className="fixed bottom-8 right-8 w-14 h-14 bg-purple-600 hover:bg-purple-700 dark:bg-purple-500 dark:hover:bg-purple-600 rounded-full shadow-lg flex items-center justify-center text-white transition-all hover:scale-110 z-50">
-        <Plus className="w-6 h-6" />
-      </button>
-
-      {/* Help Icon */}
-      <button className="fixed bottom-24 right-8 w-10 h-10 bg-gray-800 dark:bg-gray-700 hover:bg-gray-900 dark:hover:bg-gray-600 rounded-full shadow-lg flex items-center justify-center text-white transition-all z-50">
-        <HelpCircle className="w-5 h-5" />
-      </button>
     </div>
   )
 }

@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
 import { HelpCircle } from 'lucide-react';
+import { useMemo } from 'react';
 
 const FinancialHealth = ({ transactions = [] }) => {
   // Calculate average monthly income and expenses
@@ -39,7 +39,7 @@ const FinancialHealth = ({ transactions = [] }) => {
       : "There's room for improvement. Focus on reducing expenses and increasing income.";
 
   return (
-    <div className="bg-linear-to-br from-blue-50 to-purple-50 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-sm relative">
+    <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-sm relative">
       <div className="flex items-center gap-3 mb-4 sm:mb-6">
         <div className="text-2xl sm:text-3xl">📊</div>
         <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Financial Health Score</h2>
@@ -52,7 +52,7 @@ const FinancialHealth = ({ transactions = [] }) => {
 
       <div className="w-full bg-gray-200 rounded-full h-3 sm:h-4 mb-3 sm:mb-4 overflow-hidden">
         <div
-          className="h-full rounded-full bg-linear-to-r from-blue-500 via-purple-500 to-pink-500"
+          className="h-full rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"
           style={{ width: `${healthScore}%` }}
         ></div>
       </div>

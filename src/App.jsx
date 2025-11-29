@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import { ThemeProvider } from './hooks/useTheme'
-import { Sidebar } from './components/Sidebar'
-import Dashboard from './pages/Dashboard'
-import Transactions from './pages/Transactions'
-import Budget from './pages/Budget'
-import Savings from './pages/Savings'
-import Analytics from './pages/Analytics'
-import Calendar from './pages/Calendar'
-import Insights from './pages/Insights'
 import "./App.css"
+import { Sidebar } from './components/Sidebar'
+import { ThemeProvider } from './hooks/useTheme'
+import Analytics from './pages/Analytics'
+import Budget from './pages/Budget'
+import Calendar from './pages/Calendar'
+import Dashboard from './pages/Dashboard'
+import Insights from './pages/Insights'
+import Savings from './pages/Savings'
+import Transactions from './pages/Transactions'
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('dashboard')
@@ -16,7 +16,7 @@ export default function App() {
   const renderPage = () => {
     switch (currentPage) {
       case 'dashboard':
-        return <Dashboard />
+        return <Dashboard onNavigate={setCurrentPage} />
       case 'transactions':
         return <Transactions />
       case 'budget':
@@ -30,7 +30,7 @@ export default function App() {
       case 'insights':
         return <Insights />
       default:
-        return <Dashboard />
+        return <Dashboard onNavigate={setCurrentPage} />
     }
   }
 

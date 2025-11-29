@@ -1,20 +1,46 @@
-import { useState, useEffect, useMemo } from 'react';
-import { loadTransactions, loadBaseIncome, loadBudgetCategories } from '../utils/storage';
+import { useEffect, useMemo, useState } from 'react';
+import { loadBaseIncome, loadTransactions } from '../utils/storage';
 
-import StateCard from '../components/AnalyticsComponent/StateCard';
-import IncomeExpenseChart from '../components/AnalyticsComponent/IncomeExpenseChart';
-import SpendByCategory from '../components/AnalyticsComponent/SpendByCategory';
-import WeeklySpendingPattern from '../components/AnalyticsComponent/WeeklySpendingPattern';
-import SavingsTrend from '../components/AnalyticsComponent/SavingsTrend';
 import FinancialHealth from '../components/AnalyticsComponent/FinancialHealth';
+import IncomeExpenseChart from '../components/AnalyticsComponent/IncomeExpenseChart';
+import SavingsTrend from '../components/AnalyticsComponent/SavingsTrend';
+import SpendByCategory from '../components/AnalyticsComponent/SpendByCategory';
+import StateCard from '../components/AnalyticsComponent/StateCard';
+import WeeklySpendingPattern from '../components/AnalyticsComponent/WeeklySpendingPattern';
 
 const Analytics = () => {
   const [transactions, setTransactions] = useState([]);
   const [baseIncome, setBaseIncome] = useState(0);
 
+  // Load transactions and base income on mount and listen for storage changes
   useEffect(() => {
-    setTransactions(loadTransactions());
-    setBaseIncome(loadBaseIncome());
+    const loadData = () => {
+      const loaded = loadTransactions();
+      setTransactions(loaded);
+      const income = loadBaseIncome();
+      setBaseIncome(income);
+    };
+    
+    loadData();
+    
+    // Listen for storage changes (when transactions are updated in other tabs/components)
+    const handleStorageChange = (e) => {
+      if (e.key === 'financeflow_transactions' || e.key === 'financeflow_base_income') {
+        loadData();
+      }
+    };
+    
+    window.addEventListener('storage', handleStorageChange);
+    
+    // Also listen for custom events for same-tab updates
+    window.addEventListener('transactionsUpdated', loadData);
+    window.addEventListener('baseIncomeUpdated', loadData);
+    
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('transactionsUpdated', loadData);
+      window.removeEventListener('baseIncomeUpdated', loadData);
+    };
   }, []);
 
   
