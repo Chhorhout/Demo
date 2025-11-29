@@ -11,17 +11,14 @@ import FinancialHealth from '../components/AnalyticsComponent/FinancialHealth';
 const Analytics = () => {
   const [transactions, setTransactions] = useState([]);
   const [baseIncome, setBaseIncome] = useState(0);
-  const [budgetCategories, setBudgetCategories] = useState([]);
 
   useEffect(() => {
     setTransactions(loadTransactions());
     setBaseIncome(loadBaseIncome());
-    setBudgetCategories(loadBudgetCategories() || []);
   }, []);
 
-  // -----------------------------
-  // 1) Monthly Income & Expenses
-  // -----------------------------
+  
+  // Calculate Monthly Income and Expenses
   const incomeExpensesData = useMemo(() => {
     const monthlyData = {};
 
@@ -46,9 +43,7 @@ const Analytics = () => {
     return sorted.slice(-6);
   }, [transactions]);
 
-  // -----------------------------
-  // 2) Average Monthly Stats
-  // -----------------------------
+// Find average income and expense
   const { avgIncome, avgExpenses } = useMemo(() => {
     if (incomeExpensesData.length === 0) return { avgIncome: 0, avgExpenses: 0 };
 
@@ -61,83 +56,19 @@ const Analytics = () => {
     };
   }, [incomeExpensesData]);
 
-  // -----------------------------
-  // 3) Savings Rate
-  // -----------------------------
+  // Calculate saving rate
   const savingsRate = useMemo(() => {
     if (avgIncome === 0) return 0;
     return ((avgIncome - avgExpenses) / avgIncome * 100).toFixed(1);
   }, [avgIncome, avgExpenses]);
-
-  // -----------------------------
-  // 4) Category Spending (Pie)
-  // -----------------------------
-  const categoryData = useMemo(() => {
-    const categoryTotals = {};
-
-    transactions.forEach(t => {
-      if (t.amount < 0) {
-        const cat = t.category;
-        if (!categoryTotals[cat]) categoryTotals[cat] = 0;
-        categoryTotals[cat] += Math.abs(t.amount);
-      }
-    });
-
-    const colors = ['#4F7CFF', '#FF9A3C', '#10B981', '#EC4899', '#8B5CF6', '#EF4444', '#6B7280', '#F59E0B'];
-
-    return Object.entries(categoryTotals).map(([name, value], i) => ({
-      name,
-      value: Math.round(value),
-      color: colors[i % colors.length]
-    }));
-  }, [transactions]);
-
-  // -----------------------------
-  // 5) Weekly Spending Pattern
-  // -----------------------------
-  const weeklySpendingData = useMemo(() => {
-    const now = new Date();
-    const currentMonth = now.getMonth();
-    const currentYear = now.getFullYear();
-
-    const weeks = [
-      { week: 'Week 1', amount: 0 },
-      { week: 'Week 2', amount: 0 },
-      { week: 'Week 3', amount: 0 },
-      { week: 'Week 4', amount: 0 }
-    ];
-
-    transactions.forEach(t => {
-      const date = new Date(t.date);
-      if (date.getMonth() === currentMonth && date.getFullYear() === currentYear && t.amount < 0) {
-        const index = Math.min(Math.floor((date.getDate() - 1) / 7), 3);
-        weeks[index].amount += Math.abs(t.amount);
-      }
-    });
-
-    return weeks.map(w => ({ ...w, amount: Math.round(w.amount) }));
-  }, [transactions]);
-
-  // -----------------------------
-  // 6) Savings Trend
-  // -----------------------------
-  const savingsTrendData = useMemo(() => {
-    return incomeExpensesData.map(m => ({
-      month: m.month,
-      savings: Math.round(m.income - m.expenses)
-    }));
-  }, [incomeExpensesData]);
+  
 
   return (
     <div className="min-h-screen bg-gray-50 p-3 sm:p-6">
       <div className="max-w-7xl mx-auto">
-
-        {/* HEADER */}
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
           Financial Analytics
         </h1>
-
-        {/* 1. STATE CARDS */}
         <StateCard
           avgIncome={avgIncome}
           avgExpenses={avgExpenses}

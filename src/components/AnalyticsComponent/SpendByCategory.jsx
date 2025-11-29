@@ -7,7 +7,7 @@ const SpendByCategory = ({ transactions = [] }) => {
     const categorySpending = {};
 
     transactions.forEach(transaction => {
-      if (transaction.amount < 0) { // Only expenses
+      if (transaction.amount < 0) { 
         const category = transaction.category;
         if (!categorySpending[category]) categorySpending[category] = 0;
         categorySpending[category] += Math.abs(transaction.amount);
@@ -81,7 +81,7 @@ const SpendByCategory = ({ transactions = [] }) => {
         </ResponsiveContainer>
       </div>
 
-      {/* Category Legend */}
+      {/* Category for spending */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-4 sm:mt-6">
         {categoryData.map((category, index) => (
           <div key={index} className="flex items-center gap-2">

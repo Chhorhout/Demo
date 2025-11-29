@@ -55,7 +55,7 @@ const IncomeExpenseChart = ({ transactions = [] }) => {
     <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-sm mb-6 sm:mb-8 relative">
       <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6">Income vs Expenses</h2>
 
-      {/* Mobile Chart */}
+      {/* Mobile UI */}
       <div className="sm:hidden">
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={incomeExpensesData}>
@@ -93,7 +93,7 @@ const IncomeExpenseChart = ({ transactions = [] }) => {
         </ResponsiveContainer>
       </div>
 
-      {/* Desktop Chart */}
+      {/* Desktop UI */}
       <div className="hidden sm:block">
         <ResponsiveContainer width="100%" height={400}>
           <LineChart data={incomeExpensesData}>
@@ -131,7 +131,6 @@ const IncomeExpenseChart = ({ transactions = [] }) => {
         </ResponsiveContainer>
       </div>
 
-      {/* Help Button */}
       <button className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-gray-900 text-white rounded-full p-2 sm:p-3 hover:bg-gray-800 transition-colors">
         <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5" />
       </button>
